@@ -1,0 +1,1 @@
+The main idea is to detect the objects that can be considered as "Shared Objects". It means that object was used more than once and belongs to different objects.
