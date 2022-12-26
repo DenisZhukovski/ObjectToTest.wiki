@@ -8,8 +8,8 @@ First of all you need to choose the issue you are going to work on. There is [PD
     <img width="921" alt="Screenshot 2022-12-22 at 09 49 18" src="https://user-images.githubusercontent.com/46710314/209074431-1ff5c7c8-dca5-4cc2-beef-91d8b0cb2740.png">
 - The goal is to find a leaf puzzle. The "Leaf Puzzle" it's a puzzle which has no sub-tasks. If some feature has sub-tasks it will be referenced in the comments of the feature's details.   
     <img width="866" alt="Screenshot 2022-12-22 at 09 51 25" src="https://user-images.githubusercontent.com/46710314/209074777-5327bddb-fd07-45bf-b41b-237532d912aa.png">
-- Once you found a leaf puzzle you can read the information about the feature going from the top to the puzzle's description you going to start working on. Ideally all the related TODO sections should be read.
-- It's important to be aware that you have strict time budget for each puzzle. It's strongly recommended to get familiar with [PDD](https://www.yegor256.com/2017/04/05/pdd-in-action.html) approach first.
+- Once you found a leaf puzzle you can read the information about the feature going from the top to the puzzle's description. Ideally all the related TODO sections should be read.
+- It's important to be aware that each puzzle has strict time budget (TODO 60m means only 60 minutes should be spent). It's strongly recommended to get familiar with [PDD](https://www.yegor256.com/2017/04/05/pdd-in-action.html) approach first.
 
 
 # Roles
