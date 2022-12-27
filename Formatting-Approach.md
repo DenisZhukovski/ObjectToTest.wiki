@@ -14,24 +14,24 @@ Parsing is working recursively and with same concepts on each level of parsing.
 ## General parsing concept description:
 
 1. Split the given code into the statements:
-1.1. For the root level code it would be a list of ICodeStatement
-1.2. For another parts of code it could be a list of IArgument, a list of IAssignment.
+    1. For the root level code it would be a list of ICodeStatement
+    2. For another parts of code it could be a list of IArgument, a list of IAssignment.
 2. Find the best matching class for the particular statement (PossibleCodeStatements, PossibleArguments):
-2.1. For ICodeStatement it could be InstantiationStatement, AssignmentStatement or InvocationStatement.
-2.2. There are different best matches depending on parsing context.
+    1. For ICodeStatement it could be InstantiationStatement, AssignmentStatement or InvocationStatement.
+    2. There are different best matches depending on parsing context.
 3. Rely on best match logic for further parsing.
 
 ## Scoping
 
 1. All the code inside "" literals should be considered as literal and ignored.
-  1.1. If argument contains something like `new Foo("new Bar()")` there should be no parsing for argument, because it is literal.
+    1. If argument contains something like `new Foo("new Bar()")` there should be no parsing for argument, because it is literal.
 2. Parsing appears only on the highest level of closures.
-  2.1. For code `new Foo(new Bar(1, 2, 3), 1, 2)` the entire `new Bar(1, 2, 3), 1, 2` considered as argument list.
-  2.2. For code `new Foo(new Bar() {A = 1}) {B = 2}` only `B = 2` considered as inline properties assignment.
+    1. For code `new Foo(new Bar(1, 2, 3), 1, 2)` the entire `new Bar(1, 2, 3), 1, 2` considered as argument list.
+    2. For code `new Foo(new Bar() {A = 1}) {B = 2}` only `B = 2` considered as inline properties assignment.
 3. Statements as if, while, foreach, etc is expected only inside lambdas, and lambdas formatting is currently out of scope.
 
 Example of arguments list search:
-`
+```
 var argumentsClosure = new ClosureSubstrings(
     source: _codeStatement,
     closure: new RoundBracketsClosure(),
@@ -41,7 +41,7 @@ var argumentsClosure = new ClosureSubstrings(
         new SquareBracketsClosure()
     )
 );
-`
+```
 
 In this example we are trying to find arguments closure in the given code statement and for that we exclude curly brackets and square brackets from our analysis.
 
@@ -54,7 +54,8 @@ On this step we came up with ISyntaxTree - complex recursive structure that can 
 There is an entity Format created for this purposes.
 Inside there can be a number of rules defined to achieve formatting.
 For example for structure like:
-`var a = new A()
+```
+var a = new A()
 {
     I = 42,
     Inner = new B()
@@ -73,32 +74,32 @@ For example for structure like:
         }
     }
 };
-`
+```
 The number of rules can be defined:
-`
+```
 var f = new Format();
 f.For<A>("{0} {1}", x => new Args(x.I, x.Inner));
 f.For<B>("({0}) {1}", x => new Args(x.J, x.Arr));
 f.ForArrayOf<C>(x => string.Join(", ", x));
 f.For<C>("{0}", x => new Args(x.K));
-`
+```
 This is a basic ToString overrides in a syntax of string.Format.
 These rules defines how entity should be serialized into string, e.g. external ToString method.
 If rule for the particular entity is not defined, than ToString method is called for this entity.
 When all basic rules are defined, there is a way to apply transformation rules.
-`
+```
 f.If(x => x is C[], x => $"[{x}]"); // wrap the entire array into []
 f.If(x => x is A, x => $"  {x}"); // add two spaces indentation before each A
 f.If(x => x is B, x => $"={x}="); // wrap each B into ==
 f.If(x => x is C c && c.K == 1, x => $"-{x}-"); // custom rule, for C with value 1, item should be wrapped into --
-`
+```
 As the result: `"  42 =(22) [-1-, 2]="` is expected.
 
 ## Indentations
 
 To support indentations it was necessary to extend Format with additional methods.
 
-`
+```
 public interface ITransformationDefinition
 {
     /// <summary>
@@ -118,10 +119,10 @@ public interface ITransformationDefinition
     void If(Func<object, bool> isApplicable, Func<string, Tabs, (string, Tabs)> transform);
 }
 
-`
+```
 
 Example for indentation:
-`
+```
 var f = new Format();
 f.For<A>("{0}{1}", x => new Args(x.I, x.Inner));
 f.For<B>("{0}{1}", x => new Args(x.J, x.Arr));
@@ -152,17 +153,17 @@ f.ApplyTo(a)
         "        2",
         "    }").ToString());
 
-`
+```
 
 ## WellFormattedCode
 
 This entity is a default configuration for rule set that is needed for right code formatting.
-`
+```
 new SpacesBetweenArgumentsAreRequired(),
 new ArgumentsBiggerThan80SpacesShouldBeEachFromSeparateLine(),
 new ArgumentsThatContainsInstantiationShouldBeEachFromSeparateLine(),
 new InlinePropertiesAssignmentsShouldBeEachFromSeparateLine()
-`
+```
 
 Each rule works with Format to define conditional formatting.
 Rules should be written from the most abstract to the most specific.
