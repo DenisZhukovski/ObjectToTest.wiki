@@ -31,7 +31,8 @@ Parsing is working recursively and with same concepts on each level of parsing.
 3. Statements as if, while, foreach, etc is expected only inside lambdas, and lambdas formatting is currently out of scope.
 
 Example of arguments list search:
-`var argumentsClosure = new ClosureSubstrings(
+`
+var argumentsClosure = new ClosureSubstrings(
     source: _codeStatement,
     closure: new RoundBracketsClosure(),
     notAnalyzeIn: new LiteralsAndClosuresSubstrings(
@@ -39,7 +40,8 @@ Example of arguments list search:
         new CurlyBracketsClosure(),
         new SquareBracketsClosure()
     )
-);`
+);
+`
 
 In this example we are trying to find arguments closure in the given code statement and for that we exclude curly brackets and square brackets from our analysis.
 
