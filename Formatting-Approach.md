@@ -24,10 +24,10 @@ Parsing is working recursively and with same concepts on each level of parsing.
 ## Scoping
 
 1. All the code inside "" literals should be considered as literal and ignored.
-1.1. If argument contains something like `new Foo("new Bar()")` there should be no parsing for argument, because it is literal.
+  1.1. If argument contains something like `new Foo("new Bar()")` there should be no parsing for argument, because it is literal.
 2. Parsing appears only on the highest level of closures.
-2.1. For code `new Foo(new Bar(1, 2, 3), 1, 2)` the entire `new Bar(1, 2, 3), 1, 2` considered as argument list.
-2.2. For code `new Foo(new Bar() {A = 1}) {B = 2}` only `B = 2` considered as inline properties assignment.
+  2.1. For code `new Foo(new Bar(1, 2, 3), 1, 2)` the entire `new Bar(1, 2, 3), 1, 2` considered as argument list.
+  2.2. For code `new Foo(new Bar() {A = 1}) {B = 2}` only `B = 2` considered as inline properties assignment.
 3. Statements as if, while, foreach, etc is expected only inside lambdas, and lambdas formatting is currently out of scope.
 
 Example of arguments list search:
