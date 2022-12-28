@@ -31,7 +31,7 @@ Parsing is working recursively and with same concepts on each level of parsing.
 3. Statements as if, while, foreach, etc is expected only inside lambdas, and lambdas formatting is currently out of scope.
 
 Example of arguments list search:
-```
+```cs
 var argumentsClosure = new ClosureSubstrings(
     source: _codeStatement,
     closure: new RoundBracketsClosure(),
@@ -54,7 +54,7 @@ On this step we came up with ISyntaxTree - complex recursive structure that can 
 There is an entity Format created for this purposes.
 Inside there can be a number of rules defined to achieve formatting.
 For example for structure like:
-```
+```cs
 var a = new A()
 {
     I = 42,
@@ -76,7 +76,7 @@ var a = new A()
 };
 ```
 The number of rules can be defined:
-```
+```cs
 var f = new Format();
 f.For<A>("{0} {1}", x => new Args(x.I, x.Inner));
 f.For<B>("({0}) {1}", x => new Args(x.J, x.Arr));
@@ -87,7 +87,7 @@ This is a basic ToString overrides in a syntax of string.Format.
 These rules defines how entity should be serialized into string, e.g. external ToString method.
 If rule for the particular entity is not defined, than ToString method is called for this entity.
 When all basic rules are defined, there is a way to apply transformation rules.
-```
+```cs
 f.If(x => x is C[], x => $"[{x}]"); // wrap the entire array into []
 f.If(x => x is A, x => $"  {x}"); // add two spaces indentation before each A
 f.If(x => x is B, x => $"={x}="); // wrap each B into ==
@@ -99,7 +99,7 @@ As the result: `"  42 =(22) [-1-, 2]="` is expected.
 
 To support indentations it was necessary to extend Format with additional methods.
 
-```
+```cs
 public interface ITransformationDefinition
 {
     /// <summary>
@@ -122,7 +122,7 @@ public interface ITransformationDefinition
 ```
 
 Example for indentation:
-```
+```cs
 var f = new Format();
 f.For<A>("{0}{1}", x => new Args(x.I, x.Inner));
 f.For<B>("{0}{1}", x => new Args(x.J, x.Arr));
@@ -158,7 +158,7 @@ f.ApplyTo(a)
 ## WellFormattedCode
 
 This entity is a default configuration for rule set that is needed for right code formatting.
-```
+```cs
 new SpacesBetweenArgumentsAreRequired(),
 new ArgumentsBiggerThan80SpacesShouldBeEachFromSeparateLine(),
 new ArgumentsThatContainsInstantiationShouldBeEachFromSeparateLine(),
