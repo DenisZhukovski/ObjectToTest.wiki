@@ -15,5 +15,31 @@ public interface INode : IEnumerable<INode>
 }
 ```
 
-The class should be able to parse the code string into nodes.
+The class should be able to parse the code string into nodes. The class should be written in declarative programming style declaring the parsing rules for each node type.
 
+
+```cs
+public class CodeTree : INode
+{
+    private readonly string _code;
+
+    public CodeTree(string code)
+    {
+        _code = code;
+    }
+
+    public IEnumerator<INode> GetEnumerator()
+    {
+        return new Nodes(
+            _code,
+            code => new ObjectCtor(code),
+            code => new Assigment(code),
+            code => new Undefined(code)
+        ).GetEnumerator();
+    }
+}
+```
+
+Ideally it should be a pipeline which passes the code string through by modifying it with found node types:
+
+![ParsingLogic drawio](https://user-images.githubusercontent.com/46710314/210717963-50c9ed7c-a491-46a4-a836-515619af8d0d.svg)
