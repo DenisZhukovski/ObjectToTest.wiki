@@ -47,5 +47,5 @@ Ideally it should be a pipeline which passes the code string through by modifyin
 
 ![ParsingLogic drawio](https://user-images.githubusercontent.com/46710314/211039375-9e7ea07b-8f31-4da6-bc74-2baf641ab654.svg)
 
-As a result it should collapse into a single node which should be the root node the whole syntax tree.
-The tree should be able to render itself into string again by visiting the nodes and delegating them the responsibility is to render into string.
+As a result it should collapse into a single node which should be the root node for the whole syntax tree.
+The tree should be able to render itself into string again by visiting the nodes and delegating them the responsibility to render.
