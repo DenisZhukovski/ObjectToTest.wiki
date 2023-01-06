@@ -33,7 +33,7 @@ public class CodeTree : INode
         return new Nodes(
             _code,
             code => new ObjectCtor(code),
-            code => new Assigment(code),
+            code => new Assignment(code),
             code => new Undefined(code)
         ).GetEnumerator();
     }
