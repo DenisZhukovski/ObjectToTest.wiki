@@ -43,3 +43,6 @@ public class CodeTree : INode
 Ideally it should be a pipeline which passes the code string through by modifying it with found node types:
 
 ![ParsingLogic drawio](https://user-images.githubusercontent.com/46710314/210717963-50c9ed7c-a491-46a4-a836-515619af8d0d.svg)
+
+As a result it should collapse into a single node which should be the root node the whole syntax tree.
+The tree should be able to render itself into string again by visiting the nodes and delegating them the responsibility to render int string.
