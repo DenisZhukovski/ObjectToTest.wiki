@@ -45,6 +45,10 @@ var argumentsClosure = new ClosureSubstrings(
 
 In this example we are trying to find arguments closure in the given code statement and for that we exclude curly brackets and square brackets from our analysis.
 
+## Data Structure
+
+TODO
+
 # Formatting
 
 On this step we came up with ISyntaxTree - complex recursive structure that can be formatted.
